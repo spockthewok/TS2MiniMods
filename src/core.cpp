@@ -16,17 +16,17 @@ namespace Core
     {
         Hooking::MakeJMP((0x6003DA + Module::base), (DWORD)(MiniMods::AlterImposterAccuracy), 6);
 
-        if (Config::cineDrawDistance)
-            Hooking::MakeJMP((0xB947A1 + Module::base), (DWORD)MiniMods::IncreaseCineDrawDistance, 6);
-
-        if (Config::effectCheats)
-            MiniMods::RestoreEffectCheats();
-
-        if (Config::allowAllCheats)
-            Hooking::MakeJMP((0x90DAA0 + Module::base), (DWORD)MiniMods::AllowTestingCheats, 7);
+        if (Config::cineDrawDistance.version)
+            MiniMods::IncreaseCineDrawDistance();
 
         if (Config::elderCouplePoses)
             MiniMods::AllowElderCouplePoses();
+
+        if (Config::hiddenCheats.effectCheats)
+            MiniMods::RestoreEffectCheats();
+
+        if (Config::hiddenCheats.allowAll)
+            Hooking::MakeJMP((0x90DAA0 + Module::base), (DWORD)MiniMods::AllowTestingCheats, 7);
 
         if (Config::movieSkipper)
             MiniMods::DisableIntroMovies();

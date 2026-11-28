@@ -4,6 +4,7 @@ A collection of small patches for The Sims 2 that fix or improve various minor i
 
 ## Requirements
 - The Sims 2: Ultimate Collection <ins>**OR**</ins> The Sims 2 disc version with all EPs and SPs.
+
 - [Sims2RPC](https://modthesims.info/d/648220/sims2rpc-modded-sims-2-launcher-for-mansion-and-garden.html) <ins>**OR**</ins>
   [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader).
 
@@ -21,8 +22,13 @@ for lots that aren't completely flat.
 > as this is the only time the game will fully regenerate a lot imposter.
 
 ### Cine Draw Distance
-The terrain draw distance during cinematics is severely limited, regardless of whatever graphics options the player has set &mdash; this simply multiplies
-the depth offset of the camera clip plane by 4 when a cinematic is playing.
+The terrain draw distance during cinematics is severely limited, regardless of whatever graphics options the player has set &mdash; this fixes that.
+
+There are two different implementations of this patch to choose from in the mod's config file:
+- <ins>**Version 1**</ins>: Increases the clip depth of the game's camera while a cinematic is active *(default)*.
+
+- <ins>**Version 2**</ins>: Reduces the depth offset values applied by the game's shaders *(experimental, but more reliable)*.\
+   Exclusive to this version is the option to improve the accuracy of distant terrain globally (i.e. not just during cinematics).
 
 | Vanilla | Mod |
 | :-----: | :-: |

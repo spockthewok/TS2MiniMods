@@ -2,5 +2,5 @@
 
 namespace MiniMods
 {
-    extern "C" void IncreaseCineDrawDistance();
+    void IncreaseCineDrawDistance();
 }

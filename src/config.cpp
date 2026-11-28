@@ -12,10 +12,9 @@ namespace
 namespace Config
 {
     float slopeThreshold = 0.25f;
-    bool cineDrawDistance = true;
-    bool effectCheats = false;
-    bool allowAllCheats = false;
+    DrawDistanceConfig cineDrawDistance = {1, false};
     bool elderCouplePoses = true;
+    CheatConfig hiddenCheats = {false, false};
     bool movieSkipper = false;
     bool noWebServices = true;
     bool unrestrictedChemistryUI = false;
@@ -69,10 +68,11 @@ namespace Config
             return;
 
         slopeThreshold = GetIniValue("AccurateImposterTerrain", "slopeThreshold", slopeThreshold);
-        cineDrawDistance = GetIniValue("CineDrawDistance", "enabled", cineDrawDistance);
-        effectCheats = GetIniValue("HiddenCheats", "effectCheats", effectCheats);
-        allowAllCheats = GetIniValue("HiddenCheats", "allowAllCheats", allowAllCheats);
+        cineDrawDistance.version = GetIniValue("CineDrawDistance", "version", cineDrawDistance.version);
+        cineDrawDistance.alwaysOn = GetIniValue("CineDrawDistance", "alwaysOn", cineDrawDistance.alwaysOn);
         elderCouplePoses = GetIniValue("ElderCouplePoses", "enabled", elderCouplePoses);
+        hiddenCheats.effectCheats = GetIniValue("HiddenCheats", "effectCheats", hiddenCheats.effectCheats);
+        hiddenCheats.allowAll = GetIniValue("HiddenCheats", "allowAllCheats", hiddenCheats.allowAll);
         movieSkipper = GetIniValue("MovieSkipper", "enabled", movieSkipper);
         noWebServices = GetIniValue("NoWebServices", "enabled", noWebServices);
         unrestrictedChemistryUI = GetIniValue("UnrestrictedChemistryUI", "enabled", unrestrictedChemistryUI);
